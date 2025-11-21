@@ -1,0 +1,382 @@
+:root {
+    --arena-w: 900px;
+    --speed: 200;
+    --bg: #0f172a;
+    --panel: #111827ee;
+    --accent: #22d3ee;
+    --ground-h: 130px;
+    --border-color: rgba(255, 255, 255, 0.8);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    background: #1e293b;
+    color: #e5e7eb;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 1300px);
+    height: 90vh;
+    max-height: 600px;
+}
+
+.instructions-bar {
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 4px 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.instructions-bar h2 {
+    margin: 8px 0;
+    font-size: 1.2em;
+    letter-spacing: 2px;
+}
+
+.hud {
+    display: none;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/* --- PANELES --- */
+
+.game-area {
+    display: flex;
+}
+
+.panel {
+    border-radius: 16px;
+    background-color: #0f172a;
+}
+
+.camera-controls {
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel.arena {
+    padding: 0;
+    background-image: url("../assets/fondo.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    flex-grow: 1;
+    position: relative;
+}
+
+.arena {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+}
+
+.game-title {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--border-color);
+    letter-spacing: 2px;
+}
+
+.player {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 110px;
+    height: 110px;
+    transform: translate(24px, 24px);
+    will-change: transform;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45));
+    z-index: 3;
+}
+
+#handCanvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+/* --- HUD (Vidas y Score) --- */
+
+.lives-hud {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, .35);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    display: flex;
+    gap: 4px;
+    z-index: 6;
+}
+
+.life-icon {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+}
+
+.score-hud {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, .45);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    z-index: 5;
+}
+
+/* --- PANTALLA DE INICIO --- */
+
+.start-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.start-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #22d3ee;
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+    margin: 0;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.start-subtitle {
+    font-size: 1.2rem;
+    color: #e5e7eb;
+    margin: 0;
+    text-align: center;
+}
+
+/* --- OVERLAY DE GAME OVER / VICTORIA --- */
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.overlay-msg {
+    background: #020617;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+    padding: 24px 32px;
+    text-align: center;
+    font-size: 1.3rem;
+    color: #e5e7eb;
+}
+
+.overlay-button {
+    background: #22d3ee;
+    color: #020617;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform .1s ease, background .2s ease;
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.4);
+}
+
+.overlay-button:hover {
+    transform: translateY(-2px);
+    background: #06b6d4;
+}
+
+.overlay-button:active {
+    transform: translateY(0);
+}
+
+/* --- CONTROLES (BOTONES, VIDEO) --- */
+
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #1f255f;
+    color: #e8eaf6;
+    border: 1px solid #2b3070;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .06s ease, background .2s ease;
+    width: 48%;
+}
+
+#btnCalibrate {
+    display: none;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: #262d75;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.pill {
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid #394099;
+    font-size: 0.9em;
+    width: 100%;
+    text-align: center;
+}
+
+.pill.ok {
+    background: #42d392;
+    color: #052b1a;
+    border: none;
+}
+
+.pill.warn {
+    background: #ffca28;
+    color: #3b3003;
+    border: none;
+}
+
+.pill.danger {
+    background: #ff6b6b;
+    color: #3d0707;
+    border: none;
+}
+
+.legend {
+    font-size: 1em;
+}
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #2b3070;
+    background: #05071a;
+    margin-top: 10px;
+    flex-grow: 1;
+    min-height: 0;
+    transform: scaleX(-1);
+}
+
+.meters {
+    display: none;
+}
+
+/* --- OBJETOS QUE CAEN --- */
+
+.faller {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72px;
+    height: 72px;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45));
+    z-index: 2;
+}
+
+/* --- MEDIA QUERIES --- */
+
+@media (max-width: 900px) {
+    .app-container {
+        height: auto;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .camera-controls {
+        order: 2;
+    }
+
+    .game-area {
+        order: 1;
+        min-height: 40vh;
+    }
+
+    .start-title {
+        font-size: 1.8rem;
+    }
+
+    .start-subtitle {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .player {
+        width: 64px;
+        height: 64px;
+    }
+
+    .overlay-button {
+        font-size: 1rem;
+        padding: 12px 24px;
+    }
+
+    .start-title {
+        font-size: 1.5rem;
+    }
+}

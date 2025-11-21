@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregable 1 con Gestos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <main class="main-content">
+      <section class="panel camera-controls" aria-label="Controles">
+        <h2 style="margin:0 0 6px 0; font-size: 1.1em;">¿Cómo moverse?</h2>
+        <ul class="legend">
+          <li><b>Teclado: </b>Mueve al personaje con las flechas.</li>
+          <li><b>Gestos: </b>Enciende la cámara, apunta con tu dedo índice en la dirección deseada.</li>
+          <li><b>Espacio: </b>Iniciar/Reiniciar juego.</li>
+        </ul>
+
+        <video id="video" playsinline muted></video>
+        <div class="row" style="margin:10px 0 14px 0">
+          <button id="btnStart">Iniciar cámara</button>
+          <button id="btnStop" disabled>Detener</button>
+          <button id="btnCalibrate" disabled>Calibrar (C)</button>
+          <span id="camStatus" class="pill warn">Cámara inactiva</span>
+        </div>
+        <div class="meters">
+          <div class="meter"><b>dx</b> <span id="dxVal">0</span>
+            <div class="bar"><i id="barX"></i></div>
+          </div>
+          <div class="meter"><b>dy</b> <span id="dyVal">0</span>
+            <div class="bar"><i id="barY"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="game-area">
+        <div class="panel arena" id="arena" tabindex="0" aria-label="Área de juego">
+          <img id="player" class="player" alt="Personaje" draggable="false" src="assets/snoopy_derecha.png" />
+          <canvas id="handCanvas"></canvas>
+        </div>
+
+        <div class="hud">
+          <span class="badge">Posición: <span id="pos" class="accent">0, 0</span></span>
+          <span class="badge">Velocidad: <span id="spd" class="accent"><span id="speedVal">200</span> px/s</span></span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <audio id="sfxAtrapar" src="audios/atrapar.mp3"></audio>
+  <audio id="sfxPerderVida" src="audios/perderVida.mp3"></audio>
+  <audio id="sfxGanar" src="audios/ganar.mp3"></audio>
+  <audio id="sfxPerder" src="audios/perder.mp3"></audio>
+  <audio id="sfxCaminar" src="audios/caminar.mpeg"></audio>
+  <audio id="sfxChoque" src="audios/choque.mp3"></audio>
+  <audio id="sfxIniciar" src="audios/iniciar.mp3"></audio>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
